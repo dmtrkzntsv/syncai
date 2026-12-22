@@ -1,0 +1,27 @@
+version: 2
+
+updates:
+  # Actions used in .github/workflows/, all bumps in one PR.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+    groups:
+      actions:
+        patterns:
+          - "*"
+
+  # Go modules; minor and patch updates share one PR.
+  - package-ecosystem: gomod
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: chore
+    groups:
+      go-minor-patch:
+        update-types:
+          - minor
+          - patch
